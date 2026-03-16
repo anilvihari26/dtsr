@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Safety and Government Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i> <span id="userName">User</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" data-page="myreports"><i class="fas fa-list"></i> My Reports</a></li>
+                    <li><a href="#" data-page="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Report a Problem</h1>
+                <div class="header-actions">
+                    <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- Home Page - Sector Grid -->
+            <div id="home" class="page active">
+                <div class="welcome-section">
+                    <h2>Welcome to Problem Reporting System</h2>
+                    <p>Select a sector below to report a problem</p>
+                </div>
+
+                <!-- Sector Cards Grid -->
+                <div class="sector-grid">
+                    <div class="sector-card" onclick="openReportForm('Agriculture')">
+                        <i class="fas fa-seedling"></i>
+                        <span>Agriculture</span>
+                    </div>
+                    <div class="sector-card" onclick="openReportForm('Roads')">
+                        <i class="fas fa-road"></i>
+                        <span>Roads & Transport</span>
+                    </div>
+                    <div class="sector-card" onclick="openReportForm('Healthcare')">
+                        <i class="fas fa-hospital"></i>
+                        <span>Healthcare</span>
+                    </div>
+                    <div class="sector-card" onclick="openReportForm('Education')">
+                        <i class="fas fa-school"></i>
+                        <span>Education</span>
+                    </div>
+                    <div class="sector-card" onclick="openReportForm('Environment')">
+                        <i class="fas fa-tree"></i>
+                        <span>Environment</span>
+                    </div>
+                    <div class="sector-card" onclick="openReportForm('Water')">
+                        <i class="fas fa-water"></i>
+                        <span>Water Supply</span>
+                    </div>
+                    <div class="sector-card" onclick="openReportForm('Electricity')">
+                        <i class="fas fa-bolt"></i>
+                        <span>Electricity</span>
+                    </div>
+                    <div class="sector-card" onclick="openReportForm('Waste')">
+                        <i class="fas fa-trash"></i>
+                        <span>Waste Management</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Reports Page -->
+            <div id="myreports" class="page">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-list"></i> My Reports</h2>
+                    </div>
+                    <div id="myReportsList"></div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings" class="page">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2><i class="fas fa-cog"></i> Settings</h2>
+                    </div>
+                    <div style="padding: 20px;">
+                        <p><strong>App:</strong> Public Problem Reporting System</p>
+                        <p><strong>Version:</strong> 1.0.0</p>
+                        <p><strong>User:</strong> <span id="settingsUserName">-</span></p>
+                        <p><strong>Email:</strong> <span id="settingsUserEmail">-</span></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Report Form Modal -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-flag"></i> Report Problem</h2>
+                <button class="modal-close" onclick="closeReportForm()">&times;</button>
+            </div>
+            <form id="reportForm" onsubmit="submitReport(event)">
+                <div class="form-group">
+                    <label>Selected Sector</label>
+                    <select id="reportSector" required>
+                        <option value="">Select Sector</option>
+                        <option value="Agriculture">Agriculture</option>
+                        <option value="Roads">Roads & Transport</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Education">Education</option>
+                        <option value="Environment">Environment</option>
+                        <option value="Water">Water Supply</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Waste">Waste Management</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Problem Title</label>
+                    <input type="text" id="reportTitle" placeholder="Brief title of the problem" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="reportDescription" rows="4" placeholder="Describe the problem in detail..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-camera"></i> Upload Photo/Video</label>
+                    <div class="file-upload" onclick="document.getElementById('reportFile').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Click to upload photo or video</span>
+                    </div>
+                    <input type="file" id="reportFile" accept="image/*,video/*" style="display:none" onchange="previewFile(this)">
+                    <div id="filePreview" class="file-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                    <button type="button" class="btn btn-secondary" onclick="getLocation()">
+                        <i class="fas fa-crosshairs"></i> Auto Detect Location
+                    </button>
+                    <div id="locationInfo" class="location-info"></div>
+                    <input type="hidden" id="reportLat">
+                    <input type="hidden" id="reportLng">
+                    <input type="hidden" id="reportLocation">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Submit Report
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mail Platform Selection Modal -->
+    <div class="modal" id="mailPlatformModal">
+        <div class="modal-content mail-platform-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-envelope"></i> Choose Mail Platform</h2>
+                <button class="modal-close" onclick="closeMailPlatformModal()">&times;</button>
+            </div>
+            <div class="mail-platform-options">
+                <button class="mail-platform-btn emailjs" onclick="sendViaEmailJS()">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>EmailJS (Auto Send)</span>
+                </button>
+                <button class="mail-platform-btn gmail" onclick="sendViaGmail()">
+                    <i class="fab fa-google"></i>
+                    <span>Gmail</span>
+                </button>
+                <button class="mail-platform-btn outlook" onclick="sendViaOutlook()">
+                    <i class="fab fa-microsoft"></i>
+                    <span>Outlook</span>
+                </button>
+                <button class="mail-platform-btn yahoo" onclick="sendViaYahoo()">
+                    <i class="fab fa-yahoo"></i>
+                    <span>Yahoo Mail</span>
+                </button>
+                <button class="mail-platform-btn default" onclick="sendViaDefaultMail()">
+                    <i class="fas fa-envelope-open"></i>
+                    <span>Default Mail</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
